@@ -1,0 +1,26 @@
+{
+  "by_date": {
+    "2026-01-19": {
+      "date": "2026-01-20",
+      "title": "Construct the Minimum Bitwise Array I",
+      "slug": "construct-the-minimum-bitwise-array-i",
+      "difficulty": "Easy",
+      "url": "https://leetcode.com/problems/construct-the-minimum-bitwise-array-i/",
+      "tags": [
+        "Array",
+        "Bit Manipulation"
+      ]
+    },
+    "2026-01-20": {
+      "date": "2026-01-20",
+      "title": "Construct the Minimum Bitwise Array I",
+      "slug": "construct-the-minimum-bitwise-array-i",
+      "difficulty": "Easy",
+      "url": "https://leetcode.com/problems/construct-the-minimum-bitwise-array-i/",
+      "tags": [
+        "Array",
+        "Bit Manipulation"
+      ]
+    }
+  }
+}

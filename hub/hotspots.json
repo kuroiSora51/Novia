@@ -1,0 +1,16 @@
+{
+  "hotspots": [
+    { "name": "laptop", "rect": [1450, 440, 350, 180] },
+    { "name": "board_games", "rect": [1200, 400, 170, 190] },
+    { "name": "wall_photos", "rect": [80, 0, 280, 185] },
+    { "name": "chalkboard", "rect": [750, 70, 220, 350] },
+    { "name": "sticky_note", "rect": [255, 440, 40, 30] },
+    { "name": "luna", "rect": [250, 500, 180, 130] },
+    { "name": "yen", "rect": [450, 500, 170, 130] }
+  ],
+  "anchors": {
+    "sticky_note": [255, 440, 40, 30],
+    "luna": [250, 500, 180, 130],
+    "yen": [450, 500, 170, 130]
+  }
+}

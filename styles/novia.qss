@@ -1,0 +1,170 @@
+QWidget {
+    background-color: $app_bg;
+    color: $app_text;
+    font-size: 12px;
+}
+
+QPushButton {
+    background-color: $button_bg;
+    color: $button_text;
+    border-radius: 8px;
+    padding: 6px 12px;
+}
+QPushButton:hover {
+    background-color: $button_hover;
+}
+QPushButton:disabled {
+    background-color: $button_disabled_bg;
+    color: $button_disabled_text;
+}
+
+QLineEdit, QListWidget, QSpinBox {
+    background-color: $input_bg;
+    border: 1px solid $input_border;
+    border-radius: 6px;
+    padding: 6px;
+}
+QListWidget::item:selected {
+    background-color: $list_selected_bg;
+    color: $list_selected_text;
+}
+
+QSpinBox {
+    padding-right: 18px;
+}
+QSpinBox::up-button, QSpinBox::down-button {
+    width: 16px;
+}
+
+QLabel#TitleLabel {
+    font-size: 18px;
+    font-weight: bold;
+    color: $title_text;
+}
+
+QWidget#HomeworkPanel QScrollArea {
+    background: transparent;
+}
+QWidget#HomeworkPanel QFrame#SectionCard {
+    background-color: $input_bg;
+    border: 1px solid $input_border;
+    border-radius: 10px;
+}
+QWidget#HomeworkPanel QFrame#TodoRow {
+    background-color: $input_bg;
+    border: none;
+    border-radius: 10px;
+}
+QWidget#HomeworkPanel QFrame#TodoRow:hover {
+    background-color: $input_bg;
+    border: none;
+}
+QWidget#HomeworkPanel QFrame#TodoRow QLabel {
+    background: transparent;
+}
+QWidget#HomeworkPanel QFrame#SectionCard QLabel {
+    background: transparent;
+}
+QWidget#HomeworkPanel QLabel#TodoTitle {
+    color: $app_text;
+    font-weight: 600;
+}
+QWidget#HomeworkPanel QLabel#TodoTitle[urgent="true"] {
+    font-weight: 700;
+}
+QWidget#HomeworkPanel QLabel#TodoSubtitle {
+    color: $todo_subtitle;
+}
+QWidget#HomeworkPanel QLabel#TodoHint {
+    color: $todo_hint;
+}
+QWidget#HomeworkPanel QLabel#SectionHeader {
+    color: $app_text;
+    font-weight: 600;
+}
+QWidget#HomeworkPanel QToolButton#CheckButton {
+    background: transparent;
+    border: none;
+    color: $todo_check;
+    font-size: 14px;
+    padding: 2px;
+}
+QWidget#HomeworkPanel QToolButton#CheckButton:hover {
+    color: $todo_check_hover;
+}
+QWidget#HomeworkPanel QPushButton {
+    border-radius: 10px;
+    padding: 7px 14px;
+    font-weight: 600;
+}
+
+QWidget#ChalkboardPanel QFrame#LeetCodePopup,
+QWidget#ChalkboardPanel QFrame#IntegralPopup {
+    background-color: $popup_bg;
+    border: 1px solid $popup_border;
+    border-radius: 12px;
+    padding: 8px;
+}
+QWidget#ChalkboardPanel QToolButton#PopupClose {
+    background: transparent;
+    border: none;
+    color: $popup_close;
+    font-size: 12px;
+    padding: 0 2px;
+}
+QWidget#ChalkboardPanel QToolButton#PopupClose:hover {
+    color: $popup_close_hover;
+}
+QWidget#ChalkboardPanel QLabel#DailyTitle,
+QWidget#ChalkboardPanel QLabel#IntegralTitle {
+    font-size: 12px;
+    font-weight: 700;
+}
+QWidget#ChalkboardPanel QLabel#DailyProblem {
+    font-size: 10px;
+}
+QWidget#ChalkboardPanel QLabel#DailyLink {
+    font-size: 9px;
+    color: $popup_close;
+}
+QWidget#ChalkboardPanel QLabel#DailyStatus,
+QWidget#ChalkboardPanel QLabel#IntegralBody,
+QWidget#ChalkboardPanel QLabel#IntegralProblem,
+QWidget#ChalkboardPanel QLabel#IntegralStatus {
+    font-size: 9px;
+    color: $popup_body;
+}
+QWidget#ChalkboardPanel QPushButton#DailyRefresh,
+ QWidget#ChalkboardPanel QPushButton#DailyClose,
+ QWidget#ChalkboardPanel QPushButton#IntegralClose {
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-weight: 600;
+}
+
+QWidget#HubWindow QFrame#HubPopup {
+    background-color: $popup_bg;
+    border: 1px solid $popup_border;
+    border-radius: 12px;
+    padding: 8px;
+}
+QWidget#HubWindow QToolButton#PopupClose {
+    background: transparent;
+    border: none;
+    color: $popup_close;
+    font-size: 12px;
+    padding: 0 2px;
+}
+QWidget#HubWindow QToolButton#PopupClose:hover {
+    color: $popup_close_hover;
+}
+QWidget#HubWindow QLabel#HubPopupTitle {
+    font-size: 12px;
+    font-weight: 700;
+    background: transparent;
+}
+QWidget#HubWindow QLabel#HubPopupBody {
+    font-size: 10px;
+    color: $popup_body;
+    background: transparent;
+}

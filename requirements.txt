@@ -1,0 +1,6 @@
+PySide6
+canvasapi
+matplotlib
+pillow-heif
+Pillow
+requests

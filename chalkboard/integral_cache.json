@@ -1,0 +1,149 @@
+{
+  "128:BEGINNER": {
+    "day": 128,
+    "difficulty": "BEGINNER",
+    "latex": "\\int_{0}^{\\pi}\\sin\\left(\\frac{x}{2}\\right)\\,dx",
+    "raw": {
+      "day": 128,
+      "difficulty": "BEGINNER",
+      "puzzle_data": {
+        "day": 128,
+        "slug": "sin-x-over-two-zero-to-pi",
+        "hints": [
+          "Use a substitution where the new variable equals the argument inside the sine function.",
+          "After substitution, integrate sine and adjust for the coefficient from the differential transformation."
+        ],
+        "latex": "\\int_{0}^{\\pi}\\sin\\left(\\frac{x}{2}\\right)\\,dx",
+        "title": "The Half Angle",
+        "difficulty": "BEGINNER",
+        "answerPretty": "2.00",
+        "solutionMarkdown": "**Step 1:** State the integral to evaluate\nWe are given a definite integral of sine with a scaled argument.\n\n$\\displaystyle I=\\int_{0}^{\\pi}\\sin\\left(\\frac{x}{2}\\right)\\,dx$\n\n**Step 2:** Set up the substitution\nLet u equal the argument of the sine function.\n\n$\\displaystyle u=\\frac{x}{2}$\n\n**Step 3:** Compute the differential\nDifferentiate both sides with respect to x and solve for dx.\n\n$\\displaystyle du=\\frac{1}{2}\\,dx\\quad\\Rightarrow\\quad dx=2\\,du$\n\n**Step 4:** Transform the lower bound\nWhen x equals zero, compute the corresponding value of u.\n\n$\\displaystyle x=0\\quad\\Rightarrow\\quad u=\\frac{0}{2}=0$\n\n**Step 5:** Transform the upper bound\nWhen x equals pi, compute the corresponding value of u.\n\n$\\displaystyle x=\\pi\\quad\\Rightarrow\\quad u=\\frac{\\pi}{2}$\n\n**Step 6:** Rewrite the integral with substitution\nSubstitute u and dx into the integral with the new limits.\n\n$\\displaystyle I=\\int_{0}^{\\pi/2}\\sin(u)\\cdot 2\\,du$\n\n**Step 7:** Factor out the constant\nPull the constant factor of two outside the integral.\n\n$\\displaystyle I=2\\int_{0}^{\\pi/2}\\sin u\\,du$\n\n**Step 8:** Apply the sine antiderivative\nThe antiderivative of sine is negative cosine.\n\n$\\displaystyle \\int\\sin u\\,du=-\\cos u+C$\n\n**Step 9:** Write the antiderivative with bounds\nApply the fundamental theorem of calculus with the constant factor.\n\n$\\displaystyle I=2\\bigl[-\\cos u\\bigr]_{0}^{\\pi/2}$\n\n**Step 10:** Simplify the expression\nRewrite to prepare for evaluation at the bounds.\n\n$\\displaystyle I=-2\\bigl[\\cos u\\bigr]_{0}^{\\pi/2}$\n\n**Step 11:** Evaluate cosine at the upper bound\nSubstitute u equals pi over two into cosine.\n\n$\\displaystyle \\cos\\left(\\frac{\\pi}{2}\\right)=0$\n\n**Step 12:** Evaluate cosine at the lower bound\nSubstitute u equals zero into cosine.\n\n$\\displaystyle \\cos(0)=1$\n\n**Step 13:** Compute the definite integral\nSubtract the lower bound evaluation from the upper bound evaluation.\n\n$\\displaystyle I=-2(0-1)=-2(-1)=2$\n\n**Step 14:** Write the exact answer\nThe definite integral equals exactly two.\n\n$\\displaystyle I=2$\n\n**Step 15:** Provide numerical approximations\nThe answer is exactly two at all levels of precision.\n\n$\\displaystyle I=2$\n\n$\\displaystyle I=2.0$\n\n$\\displaystyle I=2.00$",
+        "acceptedKeySequences": [
+          [
+            "2"
+          ],
+          [
+            "2",
+            ".",
+            "0"
+          ],
+          [
+            "2",
+            ".",
+            "0",
+            "0"
+          ]
+        ]
+      }
+    }
+  },
+  "128:EASY": {
+    "day": 128,
+    "difficulty": "EASY",
+    "latex": "\\int_{e}^{e^{2}}\\frac{\\ln(2x)}{x\\ln x}\\,dx",
+    "raw": {
+      "day": 128,
+      "difficulty": "EASY",
+      "puzzle_data": {
+        "day": 128,
+        "slug": "logarithm-two-x-over-x-ln-x",
+        "hints": [
+          "Use the logarithm product property to expand the numerator into a sum of two logarithms, then split the integral into two separate fractions.",
+          "After splitting, simplify each fraction and recognize that one integrand becomes a simple reciprocal while the other requires a logarithmic substitution."
+        ],
+        "latex": "\\int_{e}^{e^{2}}\\frac{\\ln(2x)}{x\\ln x}\\,dx",
+        "title": "Logarithm Two x over x Ln x",
+        "difficulty": "EASY",
+        "answerPretty": "1.48",
+        "solutionMarkdown": "**Step 1:** Present the integral with logarithm in numerator\nWe begin with a definite integral from e to e squared involving a logarithm of two x divided by x times natural log of x.\n\n$\\displaystyle I=\\int_{e}^{e^{2}}\\frac{\\ln(2x)}{x\\ln x}\\,dx$\n\n**Step 2:** Apply the logarithm product property\nWe use the property that the logarithm of a product equals the sum of logarithms to expand the numerator.\n\n$\\displaystyle \\ln(ab)=\\ln a+\\ln b$\n\n$\\displaystyle \\ln(2x)=\\ln 2+\\ln x$\n\n**Step 3:** Substitute the expanded form into the integral\nWe replace the logarithm of two x with the sum of logarithms.\n\n$\\displaystyle I=\\int_{e}^{e^{2}}\\frac{\\ln 2+\\ln x}{x\\ln x}\\,dx$\n\n**Step 4:** Split the integral into two parts\nWe divide each term in the numerator by the common denominator.\n\n$\\displaystyle I=\\int_{e}^{e^{2}}\\left(\\frac{\\ln 2}{x\\ln x}+\\frac{\\ln x}{x\\ln x}\\right)dx$\n\n**Step 5:** Simplify each fraction\nWe note that the first term has a constant numerator and the second term simplifies by canceling logarithms.\n\n$\\displaystyle \\frac{\\ln 2}{x\\ln x}\\quad\\text{and}\\quad\\frac{\\ln x}{x\\ln x}=\\frac{1}{x}$\n\n**Step 6:** Factor out the constant and separate the integrals\nWe extract the constant from the first term and write as a sum of two separate integrals.\n\n$\\displaystyle I=\\ln 2\\int_{e}^{e^{2}}\\frac{1}{x\\ln x}\\,dx+\\int_{e}^{e^{2}}\\frac{1}{x}\\,dx$\n\n**Step 7:** Evaluate the second integral\nWe recognize that the antiderivative of one over x is the natural logarithm.\n\n$\\displaystyle \\int\\frac{1}{x}\\,dx=\\ln x$\n\n$\\displaystyle \\left[\\ln x\\right]_{e}^{e^{2}}=\\ln(e^{2})-\\ln(e)=2-1=1$\n\n**Step 8:** Set up a substitution for the first integral\nWe let a new variable equal the natural logarithm of x.\n\n$\\displaystyle u=\\ln x\\quad\\Rightarrow\\quad du=\\frac{1}{x}dx$\n\n**Step 9:** Transform the limits for the substitution\nWe compute the new boundaries corresponding to the original limits.\n\n$\\displaystyle x=e:\\quad u=\\ln e=1$\n\n$\\displaystyle x=e^{2}:\\quad u=\\ln(e^{2})=2$\n\n**Step 10:** Rewrite the first integral with the substitution\nWe express the integral entirely in terms of the new variable.\n\n$\\displaystyle \\int_{e}^{e^{2}}\\frac{1}{x\\ln x}\\,dx=\\int_{1}^{2}\\frac{1}{u}\\,du$\n\n**Step 11:** Evaluate the substituted integral\nWe apply the logarithm antiderivative and evaluate at the boundaries.\n\n$\\displaystyle \\left[\\ln u\\right]_{1}^{2}=\\ln 2-\\ln 1=\\ln 2-0=\\ln 2$\n\n**Step 12:** Multiply by the constant factor\nWe apply the constant that was factored out earlier.\n\n$\\displaystyle \\ln 2\\cdot(\\ln 2)=(\\ln 2)^{2}$\n\n**Step 13:** Combine results from both integrals\nWe add the evaluated expressions from the two separate integrals.\n\n$\\displaystyle I=(\\ln 2)^{2}+1$\n\n**Step 14:** State the exact symbolic answer\nWe present the final result as a sum of logarithm squared and one.\n\n$\\displaystyle I=1+(\\ln 2)^{2}$\n\n**Step 15:** Provide numerical approximation\nWe compute the decimal value of the exact result rounded to two decimal places.\n\n$\\displaystyle I\\approx 1.48$\n",
+        "acceptedKeySequences": [
+          [
+            "1",
+            ".",
+            "4",
+            "8"
+          ],
+          [
+            "1",
+            ".",
+            "4",
+            "8",
+            "0"
+          ]
+        ]
+      }
+    }
+  },
+  "128:MEDIUM": {
+    "day": 128,
+    "difficulty": "MEDIUM",
+    "latex": "\\int_{\\frac{\\pi}{2}-1}^{\\frac{\\pi}{2}+1}\\cos\\left(\\sin^{-1}\\left(\\cos^{-1}(\\sin x)\\right)\\right)dx",
+    "raw": {
+      "day": 128,
+      "difficulty": "MEDIUM",
+      "puzzle_data": {
+        "day": 128,
+        "slug": "nested-inverse-trig-functions",
+        "hints": [
+          "Use the cofunction substitution to exploit the symmetry around pi over two, which transforms nested inverse functions through complementary angle relationships.",
+          "After simplification through the cofunction substitution and working from the innermost function outward, recognize that the integrand reduces to a square root form representing a semicircle."
+        ],
+        "latex": "\\int_{\\frac{\\pi}{2}-1}^{\\frac{\\pi}{2}+1}\\cos\\left(\\sin^{-1}\\left(\\cos^{-1}(\\sin x)\\right)\\right)dx",
+        "title": "Nested Inverse Trig Functions",
+        "difficulty": "MEDIUM",
+        "answerPretty": "1.57",
+        "solutionMarkdown": "**Step 1:** Present the integral with nested inverse trigonometric functions\nWe begin with a definite integral over an interval symmetric about pi over two involving nested inverse sine, inverse cosine, and cosine functions.\n\n$\\displaystyle I=\\int_{\\frac{\\pi}{2}-1}^{\\frac{\\pi}{2}+1}\\cos\\left(\\sin^{-1}\\left(\\cos^{-1}(\\sin x)\\right)\\right)dx$\n\n**Step 2:** Apply a cofunction substitution\nWe use a substitution that exploits the symmetry of the bounds around pi over two.\n\n$\\displaystyle u=\\frac{\\pi}{2}-x\\quad\\Rightarrow\\quad x=\\frac{\\pi}{2}-u$\n\n$\\displaystyle dx=-du$\n\n**Step 3:** Transform the upper integration limit\nWe substitute the upper bound into the transformation equation.\n\n$\\displaystyle x=\\frac{\\pi}{2}+1:\\quad u=\\frac{\\pi}{2}-\\left(\\frac{\\pi}{2}+1\\right)=-1$\n\n**Step 4:** Transform the lower integration limit\nWe substitute the lower bound into the transformation equation.\n\n$\\displaystyle x=\\frac{\\pi}{2}-1:\\quad u=\\frac{\\pi}{2}-\\left(\\frac{\\pi}{2}-1\\right)=1$\n\n**Step 5:** Simplify the innermost function using the substitution\nWe replace x with pi over two minus u in sine of x.\n\n$\\displaystyle \\sin x=\\sin\\left(\\frac{\\pi}{2}-u\\right)=\\cos u$\n\n**Step 6:** Apply inverse cosine to the result\nWe compose the inverse cosine with the cosine function.\n\n$\\displaystyle \\cos^{-1}(\\sin x)=\\cos^{-1}(\\cos u)$\n\n**Step 7:** Simplify the inverse cosine of cosine\nFor u in the range from negative one to one, which lies within the principal branch of inverse cosine, this simplifies to the absolute value.\n\n$\\displaystyle \\cos^{-1}(\\cos u)=|u|$\n\n**Step 8:** Apply inverse sine to the absolute value\nWe compose the inverse sine function with the absolute value of u.\n\n$\\displaystyle \\sin^{-1}(|u|)$\n\n**Step 9:** Apply cosine to complete the nested composition\nWe apply the outermost cosine function to the inverse sine.\n\n$\\displaystyle \\cos\\left(\\sin^{-1}(|u|)\\right)$\n\n**Step 10:** Simplify using the Pythagorean identity\nWe let theta equal the inverse sine of absolute value of u, which means sine of theta equals absolute value of u.\n\n$\\displaystyle \\theta=\\sin^{-1}(|u|)\\quad\\Rightarrow\\quad\\sin\\theta=|u|$\n\n$\\displaystyle \\cos\\theta=\\sqrt{1-\\sin^{2}\\theta}=\\sqrt{1-|u|^{2}}=\\sqrt{1-u^{2}}$\n\n**Step 11:** Express the simplified integrand\nAfter all simplifications, the complex nested function reduces to a square root.\n\n$\\displaystyle \\sqrt{1-u^{2}}$\n\n**Step 12:** Substitute back into the integral\nWe replace the original integrand with the simplified form and adjust for the negative differential.\n\n$\\displaystyle I=\\int_{1}^{-1}\\sqrt{1-u^{2}}\\cdot(-du)$\n\n**Step 13:** Reverse the limits and remove the negative sign\nWe swap the integration limits to eliminate the negative sign in front.\n\n$\\displaystyle I=\\int_{-1}^{1}\\sqrt{1-u^{2}}\\,du$\n\n**Step 14:** Recognize the geometric interpretation\nWe identify the integrand as the equation of the upper half of the unit circle.\n\n$\\displaystyle y=\\sqrt{1-u^{2}}\\quad\\text{where}\\quad u^{2}+y^{2}=1$\n\n**Step 15:** Compute the area of the semicircle\nWe use the formula for the area of a semicircle with radius one.\n\n$\\displaystyle \\text{Area}=\\frac{1}{2}\\pi r^{2}=\\frac{1}{2}\\pi(1)^{2}=\\frac{\\pi}{2}$\n\n**Step 16:** State the exact symbolic answer\nWe present the final result as pi over two.\n\n$\\displaystyle I=\\frac{\\pi}{2}$\n\n**Step 17:** Provide numerical approximation\nWe compute the decimal value of the exact result rounded to two decimal places.\n\n$\\displaystyle I\\approx 1.57$\n",
+        "acceptedKeySequences": [
+          [
+            "1",
+            ".",
+            "5",
+            "7"
+          ],
+          [
+            "1",
+            ".",
+            "5",
+            "7",
+            "1"
+          ]
+        ]
+      }
+    }
+  },
+  "128:HARD": {
+    "day": 128,
+    "difficulty": "HARD",
+    "latex": "\\int_{0}^{1}\\text{arccoth}\\left(\\frac{2}{x}+1\\right)dx\n\n{\\small \\text{This problem was generously submitted}}\\\\\n{\\small \\text{by Rocco.}}\\\\[3pt]",
+    "raw": {
+      "day": 128,
+      "difficulty": "HARD",
+      "puzzle_data": {
+        "day": 128,
+        "slug": "inverse-hyperbolic-cotangent-two-over-x",
+        "hints": [
+          "Use the inverse hyperbolic cotangent formula to express the integrand in terms of natural logarithms involving a quotient of linear expressions in x.",
+          "After rewriting as logarithms and applying integration by parts followed by a substitution, recognize that the resulting integral involves a logarithm that can be evaluated using standard logarithmic antiderivatives."
+        ],
+        "latex": "\\int_{0}^{1}\\text{arccoth}\\left(\\frac{2}{x}+1\\right)dx\n\n{\\small \\text{This problem was generously submitted}}\\\\\n{\\small \\text{by Rocco.}}\\\\[3pt]",
+        "title": "Inverse Hyperbolic Cotangent Two over x",
+        "difficulty": "HARD",
+        "answerPretty": "0.19",
+        "solutionMarkdown": "**Step 1:** Present the integral with inverse hyperbolic cotangent\nWe begin with a definite integral from zero to one involving the inverse hyperbolic cotangent of a rational expression.\n\n$\\displaystyle I=\\int_{0}^{1}\\text{arccoth}\\left(\\frac{2}{x}+1\\right)dx$\n\n**Step 2:** Apply the inverse hyperbolic cotangent formula\nWe use the logarithmic definition of inverse hyperbolic cotangent to rewrite the integrand.\n\n$\\displaystyle \\text{arccoth}(z)=\\frac{1}{2}\\ln\\left(\\frac{z+1}{z-1}\\right)$\n\n**Step 3:** Substitute into the formula with our expression\nWe replace z with the rational expression two over x plus one.\n\n$\\displaystyle \\text{arccoth}\\left(\\frac{2}{x}+1\\right)=\\frac{1}{2}\\ln\\left(\\frac{\\frac{2}{x}+1+1}{\\frac{2}{x}+1-1}\\right)$\n\n**Step 4:** Simplify the numerator and denominator\nWe combine terms in both the numerator and denominator of the fraction inside the logarithm.\n\n$\\displaystyle \\frac{\\frac{2}{x}+2}{\\frac{2}{x}}=\\frac{\\frac{2+2x}{x}}{\\frac{2}{x}}=\\frac{2+2x}{2}=\\frac{2(1+x)}{2}=1+x$\n\n$\\displaystyle \\text{arccoth}\\left(\\frac{2}{x}+1\\right)=\\frac{\\ln(1+x)}{2}$\n\n**Step 5:** Substitute the simplified form into the integral\nWe replace the inverse hyperbolic cotangent with the logarithmic expression.\n\n$\\displaystyle I=\\int_{0}^{1}\\frac{\\ln(1+x)}{2}\\,dx=\\frac{1}{2}\\int_{0}^{1}\\ln(1+x)\\,dx$\n\n**Step 6:** Introduce a substitution\nWe let a new variable equal one plus x to simplify the logarithm.\n\n$\\displaystyle u=1+x\\quad\\Rightarrow\\quad du=dx$\n\n**Step 7:** Transform the integration limits\nWe compute the new boundaries corresponding to the original limits.\n\n$\\displaystyle x=0:\\quad u=1$\n\n$\\displaystyle x=1:\\quad u=2$\n\n**Step 8:** Rewrite the integral in terms of u\nWe express the integral using the new variable.\n\n$\\displaystyle I=\\frac{1}{2}\\int_{1}^{2}\\ln(u)\\,du$\n\n**Step 9:** Apply integration by parts\nWe set up integration by parts with the logarithm as the function to differentiate.\n\n$\\displaystyle \\int\\ln(u)\\,du$\n\n$\\displaystyle v=u,\\quad dv=du,\\quad w=\\ln(u),\\quad dw=\\frac{1}{u}du$\n\n**Step 10:** Apply the integration by parts formula\nWe use the formula for integration by parts.\n\n$\\displaystyle \\int\\ln(u)\\,du=u\\ln(u)-\\int u\\cdot\\frac{1}{u}\\,du=u\\ln(u)-\\int 1\\,du$\n\n**Step 11:** Complete the integration\nWe integrate the constant term and write the complete antiderivative.\n\n$\\displaystyle u\\ln(u)-u+C$\n\n**Step 12:** Evaluate at the boundaries\nWe apply the Fundamental Theorem of Calculus.\n\n$\\displaystyle \\frac{1}{2}\\left[u\\ln(u)-u\\right]_{1}^{2}$\n\n**Step 13:** Compute the value at the upper limit\nWe substitute u equals two into the antiderivative.\n\n$\\displaystyle u=2:\\quad 2\\ln(2)-2$\n\n**Step 14:** Compute the value at the lower limit\nWe substitute u equals one into the antiderivative.\n\n$\\displaystyle u=1:\\quad 1\\ln(1)-1=0-1=-1$\n\n**Step 15:** Compute the difference of boundary values\nWe subtract the lower boundary value from the upper boundary value.\n\n$\\displaystyle \\frac{1}{2}\\left[(2\\ln(2)-2)-(-1)\\right]=\\frac{1}{2}\\left[2\\ln(2)-2+1\\right]$\n\n**Step 16:** Simplify the final expression\nWe combine like terms and simplify.\n\n$\\displaystyle \\frac{1}{2}[2\\ln(2)-1]=\\frac{1}{2}\\cdot 2\\ln(2)-\\frac{1}{2}=\\ln(2)-\\frac{1}{2}$\n\n**Step 17:** State the exact symbolic answer\nWe present the final result as a difference involving natural logarithm of two.\n\n$\\displaystyle I=\\ln(2)-\\frac{1}{2}$\n\n**Step 18:** Provide numerical approximation\nWe compute the decimal value of the exact result rounded to two decimal places.\n\n$\\displaystyle I\\approx 0.19$\n",
+        "acceptedKeySequences": [
+          [
+            ".",
+            "1",
+            "9"
+          ],
+          [
+            "0",
+            ".",
+            "1",
+            "9"
+          ]
+        ]
+      }
+    }
+  }
+}
