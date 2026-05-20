@@ -21,6 +21,30 @@
         "Array",
         "Bit Manipulation"
       ]
+    },
+    "2026-05-12": {
+      "date": "2026-05-12",
+      "title": "Minimum Initial Energy to Finish Tasks",
+      "slug": "minimum-initial-energy-to-finish-tasks",
+      "difficulty": "Hard",
+      "url": "https://leetcode.com/problems/minimum-initial-energy-to-finish-tasks/",
+      "tags": [
+        "Array",
+        "Greedy",
+        "Sorting"
+      ]
+    },
+    "2026-05-13": {
+      "date": "2026-05-14",
+      "title": "Check if Array is Good",
+      "slug": "check-if-array-is-good",
+      "difficulty": "Easy",
+      "url": "https://leetcode.com/problems/check-if-array-is-good/",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "Sorting"
+      ]
     }
   }
 }

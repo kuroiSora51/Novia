@@ -168,3 +168,36 @@ QWidget#HubWindow QLabel#HubPopupBody {
     color: $popup_body;
     background: transparent;
 }
+
+QWidget#Connect4Panel QLabel#Connect4Status {
+    font-size: 18px;
+    font-weight: 700;
+    color: $title_text;
+}
+QWidget#Connect4Panel QPushButton#Connect4Drop {
+    min-width: 58px;
+    max-width: 58px;
+    min-height: 32px;
+    max-height: 32px;
+    padding: 0;
+    font-weight: 700;
+}
+QWidget#Connect4Panel QLabel#Connect4Cell {
+    background-color: #6F8FAF;
+    border: 2px solid #4E6F8E;
+    border-radius: 29px;
+    font-size: 20px;
+    font-weight: 700;
+}
+QWidget#Connect4Panel QLabel#Connect4Cell[piece="empty"] {
+    background-color: #FFF8E7;
+    color: transparent;
+}
+QWidget#Connect4Panel QLabel#Connect4Cell[piece="player"] {
+    background-color: #D86C70;
+    color: #FFFFFF;
+}
+QWidget#Connect4Panel QLabel#Connect4Cell[piece="yen"] {
+    background-color: #F2C94C;
+    color: #3C2F2F;
+}

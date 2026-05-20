@@ -1,6 +1,4 @@
 #AddGameDialog.py
-from pathlib import Path
-
 from PySide6.QtCore import Qt, QThread, QSize
 from PySide6.QtGui import QPixmap, QIcon
 
@@ -14,6 +12,7 @@ from board_games.catalog_search import search_catalog
 from board_games.db_catalog import catalog_count
 
 from board_games.ThumbWorker import ThumbWorker
+from board_games.thumb_paths import existing_thumb_path
 
 # -----------------------
 # Dialog: Add Game
@@ -81,11 +80,14 @@ class AddGameDialog(QDialog):
         self._worker = None
         self._thread = None
 
-    def _set_result_icon_if_cached(self, item: QListWidgetItem, thumb_path: str | None):
-        if not thumb_path:
-            return
-        p = Path(thumb_path)
-        if not p.exists():
+    def _set_result_icon_if_cached(
+        self,
+        item: QListWidgetItem,
+        thumb_path: str | None,
+        bgg_id: int | None = None,
+    ):
+        p = existing_thumb_path(thumb_path, bgg_id)
+        if not p:
             return
         pix = QPixmap(str(p))
         if pix.isNull():
@@ -115,7 +117,7 @@ class AddGameDialog(QDialog):
             it = self.results.item(i)
             payload = it.data(Qt.UserRole)
             if isinstance(payload, dict) and int(payload.get("bgg_id", -1)) == bgg_id:
-                self._set_result_icon_if_cached(it, local_path)
+                self._set_result_icon_if_cached(it, local_path, bgg_id)
                 break
 
     def _on_thumb_status(self, msg: str):
@@ -166,10 +168,10 @@ class AddGameDialog(QDialog):
 
             # if cached, show immediately
             thumb_path = r["thumb_path"] if "thumb_path" in r.keys() else None
-            self._set_result_icon_if_cached(li, thumb_path)
+            self._set_result_icon_if_cached(li, thumb_path, payload["bgg_id"])
 
             # if missing, schedule for background fetch
-            if not thumb_path or not Path(str(thumb_path)).exists():
+            if not existing_thumb_path(thumb_path, payload["bgg_id"]):
                 ids_to_fetch.append(payload["bgg_id"])
 
             self.results.addItem(li)

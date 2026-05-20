@@ -1,6 +1,4 @@
 # board games panel for the hub
-from pathlib import Path
-
 from PySide6.QtCore import Qt, QSize
 from PySide6.QtGui import QPixmap, QIcon
 from PySide6.QtWidgets import (
@@ -13,6 +11,7 @@ from board_games.services import BoardGamesService
 from board_games.import_catalog import import_catalog
 
 from board_games.AddGameDialog import AddGameDialog
+from board_games.thumb_paths import existing_thumb_path
 
 
 class BoardGamesPanel(QWidget):
@@ -117,9 +116,9 @@ class BoardGamesPanel(QWidget):
 
             item = QListWidgetItem(title)
 
-            thumb_path = r["thumb_path"]
-            if thumb_path and Path(thumb_path).exists():
-                pix = QPixmap(thumb_path)
+            thumb_path = existing_thumb_path(r["thumb_path"], int(r["bgg_id"]))
+            if thumb_path:
+                pix = QPixmap(str(thumb_path))
                 if not pix.isNull():
                     icon = QIcon(pix.scaled(icon_size, Qt.KeepAspectRatio, Qt.SmoothTransformation))
                     item.setIcon(icon)
@@ -151,7 +150,10 @@ class BoardGamesPanel(QWidget):
         if not chosen:
             return
 
-        thumb_path = self.service.catalog_thumb_path(chosen["bgg_id"])
+        thumb_path = existing_thumb_path(
+            self.service.catalog_thumb_path(chosen["bgg_id"]),
+            chosen["bgg_id"],
+        )
 
         record = {
             "bgg_id": chosen["bgg_id"],
@@ -159,7 +161,7 @@ class BoardGamesPanel(QWidget):
             "year": chosen.get("year", ""),
             "thumb_url": None,
             "image_url": None,
-            "thumb_path": thumb_path,
+            "thumb_path": str(thumb_path) if thumb_path else None,
             "wins_a": None,
             "wins_b": None,
         }
@@ -225,8 +227,9 @@ class BoardGamesPanel(QWidget):
         self.detail_title.setText(title)
 
         pix = QPixmap()
-        if row["thumb_path"] and Path(row["thumb_path"]).exists():
-            pix = QPixmap(row["thumb_path"])
+        thumb_path = existing_thumb_path(row["thumb_path"], bgg_id)
+        if thumb_path:
+            pix = QPixmap(str(thumb_path))
         if not pix.isNull():
             self.detail_image.setPixmap(pix.scaled(160, 160, Qt.KeepAspectRatio, Qt.SmoothTransformation))
         else:

@@ -14,6 +14,9 @@ from PySide6.QtWidgets import (
 from album.db import connect, init_db, add_photo, list_photos, delete_photos, update_photo_path
 
 
+EVENT_PHOTO_LABELS = ["L", "O", "O", "K", "U", "P"]
+
+
 def photos_dir() -> Path:
     p = Path(__file__).resolve().parent / "photos"
     p.mkdir(parents=True, exist_ok=True)
@@ -118,9 +121,10 @@ class ImageViewerDialog(QDialog):
 
 
 class AlbumPanel(QWidget):
-    def __init__(self, parent=None):
+    def __init__(self, parent=None, event_manager=None):
         super().__init__(parent)
         self.setObjectName("AlbumPanel")
+        self.event_manager = event_manager
 
         self.conn = connect()
         init_db(self.conn)
@@ -164,13 +168,29 @@ class AlbumPanel(QWidget):
 
         self.reload_gallery()
 
+    def _event1_paths(self) -> list[Path]:
+        if not self.event_manager:
+            return []
+        if not (self.event_manager.is_active("event1") or self.event_manager.is_active("event2")):
+            return []
+        return [p for p in self.event_manager.event1_wall_photos() if p.exists()]
+
     def _on_selection_changed(self):
         count = len(self.gallery.selectedItems())
-        self.delete_btn.setEnabled(count > 0)
-        self.rename_btn.setEnabled(count == 1)
+        event_active = bool(self._event1_paths())
+        self.delete_btn.setEnabled(count > 0 and not event_active)
+        self.rename_btn.setEnabled(count == 1 and not event_active)
 
     def reload_gallery(self):
         self.gallery.clear()
+        event_paths = self._event1_paths()
+        if event_paths:
+            self._load_event1_gallery(event_paths)
+            self._on_selection_changed()
+            return
+
+        self.add_btn.setEnabled(True)
+        self.refresh_btn.setEnabled(True)
         rows = list_photos(self.conn)
         icon_size = self.gallery.iconSize()
 
@@ -190,7 +210,28 @@ class AlbumPanel(QWidget):
 
             self.gallery.addItem(item)
 
+    def _load_event1_gallery(self, paths: list[Path]):
+        icon_size = self.gallery.iconSize()
+        self.add_btn.setEnabled(False)
+        self.refresh_btn.setEnabled(False)
+
+        for index, path in enumerate(paths):
+            label = EVENT_PHOTO_LABELS[index] if index < len(EVENT_PHOTO_LABELS) else path.stem
+            item = QListWidgetItem(label)
+            item.setData(Qt.UserRole, None)
+            item.setData(Qt.UserRole + 1, str(path))
+            item.setData(Qt.UserRole + 2, True)
+            item.setData(Qt.UserRole + 3, index)
+
+            pix = QPixmap(str(path))
+            if not pix.isNull():
+                item.setIcon(QIcon(pix.scaled(icon_size, Qt.KeepAspectRatio, Qt.SmoothTransformation)))
+
+            self.gallery.addItem(item)
+
     def add_photos_flow(self):
+        if self._event1_paths():
+            return
         files, _ = QFileDialog.getOpenFileNames(
             self,
             "Add photos",
@@ -219,6 +260,8 @@ class AlbumPanel(QWidget):
         self.reload_gallery()
 
     def delete_photos_flow(self):
+        if self._event1_paths():
+            return
         items = self.gallery.selectedItems()
         if not items:
             return
@@ -235,6 +278,8 @@ class AlbumPanel(QWidget):
         self.reload_gallery()
 
     def rename_photo_flow(self):
+        if self._event1_paths():
+            return
         items = self.gallery.selectedItems()
         if len(items) != 1:
             return
@@ -274,6 +319,14 @@ class AlbumPanel(QWidget):
         path_str = item.data(Qt.UserRole + 1)
         if not path_str:
             return
+        if item.data(Qt.UserRole + 2):
+            paths = self._event1_paths()
+            index = int(item.data(Qt.UserRole + 3) or 0)
+            if paths:
+                dlg = ImageViewerDialog(paths, index, self)
+                dlg.exec()
+            return
+
         rows = list_photos(self.conn)
         paths = [Path(r["path"]) for r in rows if Path(r["path"]).exists()]
         try:

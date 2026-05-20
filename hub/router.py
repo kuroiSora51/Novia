@@ -19,3 +19,12 @@ class HubRouter:
 
     def home(self) -> None:
         self._stack.setCurrentWidget(self._home)
+
+    def current_name(self) -> str | None:
+        current = self._stack.currentWidget()
+        if current == self._home:
+            return None
+        for name, widget in self._pages.items():
+            if widget == current:
+                return name
+        return None

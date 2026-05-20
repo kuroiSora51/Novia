@@ -145,5 +145,270 @@
         ]
       }
     }
+  },
+  "240:BEGINNER": {
+    "day": 240,
+    "difficulty": "BEGINNER",
+    "latex": "\\int_{1}^{5} \\frac{1}{\\sqrt{6x - x^{2} - 5}} dx",
+    "raw": {
+      "day": 240,
+      "difficulty": "BEGINNER",
+      "puzzle_data": {
+        "day": 240,
+        "slug": "definite-integral-inverse-sine-substitution",
+        "hints": [
+          "Complete the square for the quadratic expression inside the square root to transform it into a standard form.",
+          "Use the inverse sine integral formula after identifying the appropriate substitution for the shifted variable."
+        ],
+        "latex": "\\int_{1}^{5} \\frac{1}{\\sqrt{6x - x^{2} - 5}} dx",
+        "title": "Definite Integral of a Reciprocal Square Root of a Quadratic",
+        "difficulty": "BEGINNER",
+        "answerPretty": "3.14",
+        "solutionMarkdown": "**Step 1:** Rewrite the integral\nSubstitute the completed square form back into the original definite integral.\n\n$\\displaystyle \\int_{1}^{5} \\frac{1}{\\sqrt{4 - (x - 3)^{2}}} dx$\n\n**Step 2:** Apply substitution\nLet u equal the shifted linear term and determine the new limits of integration.\n\n$\\displaystyle u = x - 3 \\implies du = dx$\n$\\displaystyle x = 1 \\implies u = -2, \\quad x = 5 \\implies u = 2$\n\n**Step 3:** Substitute the new variable and limits\nRewrite the integral entirely in terms of the new variable and its corresponding bounds.\n\n$\\displaystyle \\int_{-2}^{2} \\frac{1}{\\sqrt{4 - u^{2}}} du$\n\n**Step 4:** Integrate using the inverse sine formula\nApply the standard integral form for the reciprocal of the square root of a constant squared minus a variable squared.\n\n$\\displaystyle \\left[ \\sin^{-1}\\left( \\frac{u}{2} \\right) \\right]_{-2}^{2}$\n\n**Step 5:** Evaluate the definite integral\nCalculate the difference between the values at the upper and lower bounds.\n\n$\\displaystyle \\sin^{-1}(1) - \\sin^{-1}(-1) = \\frac{\\pi}{2} - \\left( -\\frac{\\pi}{2} \\right) = \\pi \\approx 3.14$",
+        "acceptedKeySequences": [
+          [
+            "3",
+            ".",
+            "1",
+            "4"
+          ]
+        ]
+      }
+    }
+  },
+  "240:EASY": {
+    "day": 240,
+    "difficulty": "EASY",
+    "latex": "\\int_{0}^{110} (x^2-110x+3026)(x-55)(x\\sin(x-55)-55\\sin(x-55)+\\cos(x-55))\\,dx\n\n\\\\\n\n{\\small \\text{This problem was generously submitted}}\\\\\n{\\small \\text{by bobcho55.}}",
+    "raw": {
+      "day": 240,
+      "difficulty": "EASY",
+      "puzzle_data": {
+        "day": 240,
+        "slug": "integral-polynomial-trigonometric-symmetry",
+        "hints": [
+          "Complete the square for the quadratic term and look for a common shift in the variable to simplify the integrand.",
+          "Apply a linear substitution to center the interval at the origin and then test the integrand for odd symmetry."
+        ],
+        "latex": "\\int_{0}^{110} (x^2-110x+3026)(x-55)(x\\sin(x-55)-55\\sin(x-55)+\\cos(x-55))\\,dx\n\n\\\\\n\n{\\small \\text{This problem was generously submitted}}\\\\\n{\\small \\text{by bobcho55.}}",
+        "title": "Definite Integral of a Symmetric Composite Function",
+        "difficulty": "EASY",
+        "answerPretty": "0.00",
+        "solutionMarkdown": "**Step 1:** Factor the trigonometric part of the integrand\nGroup the terms involving the sine function to simplify the internal expression.\n\n$\\displaystyle x\\sin(x - 55) - 55\\sin(x - 55) + \\cos(x - 55) = (x - 55)\\sin(x - 55) + \\cos(x - 55)$\n\n**Step 2:** Apply a linear substitution\nDefine a new variable to shift the interval of integration so that it is centered at the origin.\n\n$\\displaystyle u = x - 55 \\implies du = dx$\n\n**Step 3:** Transform the limits of integration\nCalculate the new boundaries for the variable based on the substitution.\n\n$\\displaystyle x = 0 \\implies u = -55, \\quad x = 110 \\implies u = 55$\n\n**Step 4:** Express the integral in terms of the new variable\nSubstitute the new variable and the updated limits into the integral expression.\n\n$\\displaystyle \\int_{-55}^{55} (u^2 + 1)u(u\\sin(u) + \\cos(u))\\,du$\n\n**Step 5:** Define the integrand as a function\nLet a function represent the entire expression inside the integral to test its symmetry properties.\n\n$\\displaystyle f(u) = (u^2 + 1)u(u\\sin(u) + \\cos(u))$\n\n**Step 6:** Evaluate the function at the negative of the variable\nSubstitute the negative variable into the function and use trigonometric parity to determine if it is even or odd.\n\n$\\displaystyle f(-u) = ((-u)^2 + 1)(-u)((-u)\\sin(-u) + \\cos(-u)) = -(u^2 + 1)u(u\\sin(u) + \\cos(u))$\n\n**Step 7:** Apply the property of odd functions over symmetric intervals\nSince the function is odd and the limits are symmetric about zero, the integral evaluates to zero.\n\n$\\displaystyle \\int_{-55}^{55} f(u)\\,du = 0$",
+        "acceptedKeySequences": [
+          [
+            "0",
+            ".",
+            "0",
+            "0"
+          ],
+          [
+            ".",
+            "0",
+            "0"
+          ]
+        ]
+      }
+    }
+  },
+  "240:MEDIUM": {
+    "day": 240,
+    "difficulty": "MEDIUM",
+    "latex": "\\int_{0}^{\\pi/2} \\frac{x \\sin(x) \\cos(x)}{\\cos^{4}(x) + \\sin^{4}(x)} dx\n\n{\\small \\text{This problem was generously submitted}}\\\\\n{\\small \\text{by Phalit Sehgal.}}\\\\[3pt]",
+    "raw": {
+      "day": 240,
+      "difficulty": "MEDIUM",
+      "puzzle_data": {
+        "day": 240,
+        "slug": "integral-x-sin-cos-fourth-powers",
+        "hints": [
+          "Apply the reflection property of definite integrals to eliminate the linear variable in the numerator.",
+          "Divide the numerator and denominator by the fourth power of cosine and use a squared tangent substitution."
+        ],
+        "latex": "\\int_{0}^{\\pi/2} \\frac{x \\sin(x) \\cos(x)}{\\cos^{4}(x) + \\sin^{4}(x)} dx\n\n{\\small \\text{This problem was generously submitted}}\\\\\n{\\small \\text{by Phalit Sehgal.}}\\\\[3pt]",
+        "title": "Integral of x sin x cos x over Fourth Powers of Sine and Cosine",
+        "difficulty": "MEDIUM",
+        "answerPretty": "0.62",
+        "solutionMarkdown": "**Step 1:** Define the integral\nRepresent the given definite integral as a variable.\n\n$\\displaystyle I = \\int_{0}^{\\pi/2} \\frac{x \\sin(x) \\cos(x)}{\\cos^{4}(x) + \\sin^{4}(x)} dx$\n\n**Step 2:** Apply the reflection property\nReplace the variable with the sum of the bounds minus the variable.\n\n$\\displaystyle I = \\int_{0}^{\\pi/2} \\frac{\\left(\\frac{\\pi}{2} - x\\right) \\sin\\left(\\frac{\\pi}{2} - x\\right) \\cos\\left(\\frac{\\pi}{2} - x\\right)}{\\cos^{4}\\left(\\frac{\\pi}{2} - x\\right) + \\sin^{4}\\left(\\frac{\\pi}{2} - x\\right)} dx$\n\n**Step 3:** Simplify the trigonometric terms\nApply co-function identities to transform the sine and cosine terms.\n\n$\\displaystyle I = \\int_{0}^{\\pi/2} \\frac{\\left(\\frac{\\pi}{2} - x\\right) \\cos(x) \\sin(x)}{\\sin^{4}(x) + \\cos^{4}(x)} dx$\n\n**Step 4:** Add the integral expressions\nSum the original and transformed integrals to eliminate the linear variable term.\n\n$\\displaystyle 2I = \\int_{0}^{\\pi/2} \\frac{\\left[x + \\left(\\frac{\\pi}{2} - x\\right)\\right] \\sin(x) \\cos(x)}{\\cos^{4}(x) + \\sin^{4}(x)} dx = \\frac{\\pi}{2} \\int_{0}^{\\pi/2} \\frac{\\sin(x) \\cos(x)}{\\cos^{4}(x) + \\sin^{4}(x)} dx$\n\n**Step 5:** Isolate the integral\nDivide by two to solve for the original integral.\n\n$\\displaystyle I = \\frac{\\pi}{4} \\int_{0}^{\\pi/2} \\frac{\\sin(x) \\cos(x)}{\\cos^{4}(x) + \\sin^{4}(x)} dx$\n\n**Step 6:** Prepare for substitution\nDivide the numerator and denominator by the fourth power of cosine to express the integrand in terms of tangent and secant.\n\n$\\displaystyle I = \\frac{\\pi}{4} \\int_{0}^{\\pi/2} \\frac{\\tan(x) \\sec^{2}(x)}{1 + \\tan^{4}(x)} dx$\n\n**Step 7:** Perform a substitution\nSubstitute the square of the tangent function and update the limits of integration.\n\n$\\displaystyle u = \\tan^{2}(x) \\implies du = 2\\tan(x) \\sec^{2}(x) dx; \\quad x \\in [0, \\pi/2] \\to u \\in [0, \\infty)$\n\n**Step 8:** Rewrite and integrate\nSubstitute the new variable and evaluate the resulting inverse tangent integral.\n\n$\\displaystyle I = \\frac{\\pi}{8} \\int_{0}^{\\infty} \\frac{1}{1 + u^{2}} du = \\frac{\\pi}{8} \\left[ \\tan^{-1}(u) \\right]_{0}^{\\infty}$\n\n**Step 9:** Evaluate the boundaries\nCalculate the final value using the limits of the inverse tangent function.\n\n$\\displaystyle I = \\frac{\\pi}{8} \\left( \\frac{\\pi}{2} - 0 \\right) = \\frac{\\pi^{2}}{16} \\approx 0.61685$",
+        "acceptedKeySequences": [
+          [
+            "0",
+            ".",
+            "0",
+            "0"
+          ],
+          [
+            ".",
+            "0",
+            "0"
+          ]
+        ]
+      }
+    }
+  },
+  "240:HARD": {
+    "day": 240,
+    "difficulty": "HARD",
+    "latex": "a^2 \\int_0^\\infty \\frac{\\sin(xy)}{x(x^2 + a^2)} \\, dx - \\frac{\\partial^2}{\\partial y^2} \\int_0^\\infty \\frac{\\sin(xy)}{x(x^2 + a^2)} \\, dx\n\n\\\\\n\n{\\small \\text{This problem was generously submitted}}\\\\\n{\\small \\text{by Ege A..}}\\\\[3pt]",
+    "raw": {
+      "day": 240,
+      "difficulty": "HARD",
+      "puzzle_data": {
+        "day": 240,
+        "slug": "dirichlet-integral-differential-operator",
+        "hints": [
+          "Apply the Leibniz rule to differentiate the integrand with respect to the parameter and combine the terms into a single integral.",
+          "Simplify the resulting expression to the Dirichlet integral and evaluate it using a parametric approach with a decaying exponential."
+        ],
+        "latex": "a^2 \\int_0^\\infty \\frac{\\sin(xy)}{x(x^2 + a^2)} \\, dx - \\frac{\\partial^2}{\\partial y^2} \\int_0^\\infty \\frac{\\sin(xy)}{x(x^2 + a^2)} \\, dx\n\n\\\\\n\n{\\small \\text{This problem was generously submitted}}\\\\\n{\\small \\text{by Ege A..}}\\\\[3pt]",
+        "title": "Evaluating an Integral with a Second Order Differential Operator",
+        "difficulty": "HARD",
+        "answerPretty": "1.57",
+        "solutionMarkdown": "**Step 1:** Apply the differential operator to the integrand\nWe move the second partial derivative with respect to the parameter inside the integral sign using the Leibniz rule.\n\n$\\displaystyle \\frac{\\partial^2}{\\partial y^2} \\int_0^\\infty \\frac{\\sin(xy)}{x(x^2 + a^2)} \\, dx = \\int_0^\\infty \\frac{\\partial^2}{\\partial y^2} \\left( \\frac{\\sin(xy)}{x(x^2 + a^2)} \\right) \\, dx$\n\n**Step 2:** Compute the first derivative of the trigonometric term\nWe differentiate the sine function with respect to the parameter while treating the variable as a constant.\n\n$\\displaystyle \\frac{\\partial}{\\partial y} \\sin(xy) = x\\cos(xy)$\n\n**Step 3:** Compute the second derivative of the trigonometric term\nWe differentiate the resulting cosine function with respect to the parameter to obtain the second order derivative.\n\n$\\displaystyle \\frac{\\partial}{\\partial y} (x\\cos(xy)) = -x^2 \\sin(xy)$\n\n**Step 4:** Substitute the derivative back into the expression\nWe replace the differential operator term with the result of our differentiation inside the integral.\n\n$\\displaystyle a^2 \\int_0^\\infty \\frac{\\sin(xy)}{x(x^2 + a^2)} \\, dx - \\int_0^\\infty \\frac{-x^2 \\sin(xy)}{x(x^2 + a^2)} \\, dx$\n\n**Step 5:** Combine the integrals into a single expression\nSince the limits of integration and the denominators are identical, we can combine the terms into one integral.\n\n$\\displaystyle \\int_0^\\infty \\frac{a^2 \\sin(xy) + x^2 \\sin(xy)}{x(x^2 + a^2)} \\, dx$\n\n**Step 6:** Factor the numerator\nWe factor out the common trigonometric term from the numerator to reveal a common factor with the denominator.\n\n$\\displaystyle \\int_0^\\infty \\frac{(a^2 + x^2) \\sin(xy)}{x(x^2 + a^2)} \\, dx$\n\n**Step 7:** Simplify the integrand\nWe cancel the common quadratic factor from the numerator and the denominator to simplify the expression.\n\n$\\displaystyle \\int_0^\\infty \\frac{\\sin(xy)}{x} \\, dx$\n\n**Step 8:** Perform a substitution for the argument\nWe define a new variable for the product of the parameter and the variable to transform the integral into a standard form.\n\n$\\displaystyle u = xy \\implies du = y \\, dx \\implies dx = \\frac{du}{y}$\n\n**Step 9:** Transform the integral limits and terms\nWe substitute the new variable and its differential into the integral, noting that the limits remain from zero to infinity.\n\n$\\displaystyle \\int_0^\\infty \\frac{\\sin(u)}{u/y} \\frac{du}{y} = \\int_0^\\infty \\frac{\\sin(u)}{u} \\, du$\n\n**Step 10:** Introduce a parametric integral for evaluation\nTo evaluate this improper integral, we define a function with an additional parameter and a decaying exponential term.\n\n$\\displaystyle J(k) = \\int_0^\\infty e^{-ku} \\frac{\\sin(u)}{u} \\, du$\n\n**Step 11:** Differentiate the parametric function\nWe differentiate with respect to the new parameter under the integral sign to eliminate the variable in the denominator.\n\n$\\displaystyle J'(k) = \\int_0^\\infty \\frac{\\partial}{\\partial k} \\left( e^{-ku} \\frac{\\sin(u)}{u} \\right) \\, du = -\\int_0^\\infty e^{-ku} \\sin(u) \\, du$\n\n**Step 12:** Integrate the derivative to recover the function\nWe integrate the resulting expression with respect to the parameter to find the general form of the parametric function.\n\n$\\displaystyle J(k) = \\int -\\frac{1}{k^2 + 1} \\, dk = -\\tan^{-1}(k) + C$\n\n**Step 13:** Determine the integration constant\nWe evaluate the limit of the parametric function as the parameter approaches infinity, which must be zero due to the decaying exponential.\n\n$\\displaystyle \\lim_{k \\to \\infty} J(k) = 0 \\implies -\\frac{\\pi}{2} + C = 0 \\implies C = \\frac{\\pi}{2}$\n\n**Step 14:** Calculate the final value\nWe set the parameter to zero in our parametric function to obtain the value of the original integral.\n\n$\\displaystyle \\int_0^\\infty \\frac{\\sin(u)}{u} \\, du = J(0) = \\frac{\\pi}{2} - \\tan^{-1}(0) = \\frac{\\pi}{2} \\approx 1.57$",
+        "acceptedKeySequences": [
+          [
+            "1",
+            ".",
+            "5",
+            "7"
+          ]
+        ]
+      }
+    }
+  },
+  "241:BEGINNER": {
+    "day": 241,
+    "difficulty": "BEGINNER",
+    "latex": "\\int_{0}^{\\frac{\\pi}{4}} \\frac{\\tan(x) \\sec^{2}(x)}{1 + \\tan^{4}(x)} dx",
+    "raw": {
+      "day": 241,
+      "difficulty": "BEGINNER",
+      "puzzle_data": {
+        "day": 241,
+        "slug": "integral-tangent-substitution-pi-over-eight",
+        "hints": [
+          "Identify a substitution that simplifies the numerator by noticing the relationship between the tangent and secant functions.",
+          "Let the substitution variable be the square of the tangent function and then transform the limits of integration."
+        ],
+        "latex": "\\int_{0}^{\\frac{\\pi}{4}} \\frac{\\tan(x) \\sec^{2}(x)}{1 + \\tan^{4}(x)} dx",
+        "title": "Definite Integral of a Rational Tangent Expression",
+        "difficulty": "BEGINNER",
+        "answerPretty": "0.39",
+        "solutionMarkdown": "**Step 1:** Identify a suitable substitution\nThe derivative of the squared tangent function involves the terms present in the numerator.\n\n$\\displaystyle u = \\tan^{2}(x)$\n\n**Step 2:** Calculate the differential\nDifferentiate the substitution using the chain rule and isolate the terms found in the integrand.\n\n$\\displaystyle du = 2\\tan(x) \\sec^{2}(x) dx \\implies \\frac{1}{2} du = \\tan(x) \\sec^{2}(x) dx$\n\n**Step 3:** Transform the limits of integration\nCalculate the new bounds by substituting the original limits into the substitution equation.\n\n$\\displaystyle u(0) = \\tan^{2}(0) = 0 \\text{ and } u\\left(\\frac{\\pi}{4}\\right) = \\tan^{2}\\left(\\frac{\\pi}{4}\\right) = 1$\n\n**Step 4:** Rewrite the integral in terms of the new variable\nSubstitute the new variable and differential into the integral and factor out the constant.\n\n$\\displaystyle \\int_{0}^{\\frac{\\pi}{4}} \\frac{\\tan(x) \\sec^{2}(x)}{1 + \\tan^{4}(x)} dx = \\frac{1}{2} \\int_{0}^{1} \\frac{1}{1 + u^{2}} du$\n\n**Step 5:** Integrate and evaluate the expression\nApply the inverse tangent rule and evaluate at the boundaries to find the final value.\n\n$\\displaystyle \\frac{1}{2} \\left[ \\tan^{-1}(u) \\right]_{0}^{1} = \\frac{\\pi}{8} \\approx 0.39$",
+        "acceptedKeySequences": [
+          [
+            "0",
+            ".",
+            "3",
+            "9"
+          ],
+          [
+            ".",
+            "3",
+            "9"
+          ]
+        ]
+      }
+    }
+  },
+  "241:EASY": {
+    "day": 241,
+    "difficulty": "EASY",
+    "latex": "\\int_{0}^{1} \\frac{1}{\\sqrt{(x^{4} + 2x^{2} + 1)(1 - (\\tan^{-1}(x))^{2})}} \\, dx\n\n{\\small \\text{This problem was generously submitted}}\\\\\n{\\small \\text{by Martin R.}}\\\\[3pt]",
+    "raw": {
+      "day": 241,
+      "difficulty": "EASY",
+      "puzzle_data": {
+        "day": 241,
+        "slug": "integral-of-rational-inverse-tangent-radical",
+        "hints": [
+          "Factor the quartic polynomial inside the square root to simplify the denominator.",
+          "Apply a substitution for the inverse tangent function and recognize the resulting form as the derivative of the inverse sine function."
+        ],
+        "latex": "\\int_{0}^{1} \\frac{1}{\\sqrt{(x^{4} + 2x^{2} + 1)(1 - (\\tan^{-1}(x))^{2})}} \\, dx\n\n{\\small \\text{This problem was generously submitted}}\\\\\n{\\small \\text{by Martin R.}}\\\\[3pt]",
+        "title": "Integral of a Rational Inverse Tangent Radical",
+        "difficulty": "EASY",
+        "answerPretty": "0.90",
+        "solutionMarkdown": "**Step 1:** Simplify the radical expression\nSubstitute the factored form back into the square root and extract the squared term.\n\n$\\displaystyle \\sqrt{(x^{4} + 2x^{2} + 1)(1 - (\\tan^{-1}(x))^{2})} = (x^{2} + 1)\\sqrt{1 - (\\tan^{-1}(x))^{2}}$\n\n**Step 2:** Rewrite the integral\nSubstitute the simplified denominator back into the original integral expression.\n\n$\\displaystyle \\int_{0}^{1} \\frac{1}{(x^{2} + 1)\\sqrt{1 - (\\tan^{-1}(x))^{2}}} \\, dx$\n\n**Step 3:** Apply substitution\nWe continue with the next step in the derivation.\n\n$\\displaystyle u = \\tan^{-1}(x) \\implies du = \\frac{1}{x^{2} + 1} \\, dx$\n\n**Step 4:** Update the integration bounds\nEvaluate the substitution at the original limits of integration.\n\n$\\displaystyle u(0) = \\tan^{-1}(0) = 0, \\quad u(1) = \\tan^{-1}(1) = \\frac{\\pi}{4}$\n\n**Step 5:** Transform and evaluate the integral\nRewrite the integral in terms of the new variable and apply the fundamental theorem of calculus using the inverse sine antiderivative.\n\n$\\displaystyle \\int_{0}^{\\pi/4} \\frac{1}{\\sqrt{1 - u^{2}}} \\, du = \\left[ \\sin^{-1}(u) \\right]_{0}^{\\pi/4} = \\sin^{-1}\\left(\\frac{\\pi}{4}\\right) - \\sin^{-1}(0)$\n\n**Step 6:** Calculate the final value\nEvaluate the expression to find the exact symbolic result and its decimal approximation.\n\n$\\displaystyle \\sin^{-1}\\left(\\frac{\\pi}{4}\\right) \\approx 0.90$",
+        "acceptedKeySequences": [
+          [
+            "0",
+            ".",
+            "9",
+            "0"
+          ],
+          [
+            ".",
+            "9",
+            "0"
+          ]
+        ]
+      }
+    }
+  },
+  "241:MEDIUM": {
+    "day": 241,
+    "difficulty": "MEDIUM",
+    "latex": "\\int_{0}^{\\frac{\\pi}{3}} (\\sec(x))^{\\sin(x)} (\\cos(x) \\ln(\\sec(x)) + \\sec(x) - \\cos(x)) \\, dx\n\n\\\\\n\n{\\small \\text{This problem was generously submitted}}\\\\\n{\\small \\text{by Stokfish.}}\\\\[3pt]",
+    "raw": {
+      "day": 241,
+      "difficulty": "MEDIUM",
+      "puzzle_data": {
+        "day": 241,
+        "slug": "integral-secant-sine-logarithm-derivative",
+        "hints": [
+          "Identify the integrand as the derivative of a composite function involving a variable base and a variable exponent.",
+          "Define a new variable for the composite function and use logarithmic differentiation to find its derivative, then apply the fundamental theorem of calculus."
+        ],
+        "latex": "\\int_{0}^{\\frac{\\pi}{3}} (\\sec(x))^{\\sin(x)} (\\cos(x) \\ln(\\sec(x)) + \\sec(x) - \\cos(x)) \\, dx\n\n\\\\\n\n{\\small \\text{This problem was generously submitted}}\\\\\n{\\small \\text{by Stokfish.}}\\\\[3pt]",
+        "title": "Integral of a Composite Secant and Sine Function",
+        "difficulty": "MEDIUM",
+        "answerPretty": "0.82",
+        "solutionMarkdown": "**Step 1:** Define the composite function\nDefine a function representing the base raised to the power of the exponent to simplify the integrand.\n\n$\\displaystyle y = (\\sec(x))^{\\sin(x)}$\n\n**Step 2:** Differentiate using the natural logarithm\nApply the natural logarithm to transform the exponentiation into a product and differentiate both sides using the product and chain rules.\n\n$\\displaystyle \\ln(y) = \\sin(x) \\ln(\\sec(x)) \\implies \\frac{1}{y} \\frac{dy}{dx} = \\cos(x) \\ln(\\sec(x)) + \\sin(x) \\frac{\\sec(x) \\tan(x)}{\\sec(x)}$\n\n**Step 3:** Simplify the derivative expression\nCancel the secant terms and rewrite the tangent function to simplify the expression into a form matching the integrand.\n\n$\\displaystyle \\frac{1}{y} \\frac{dy}{dx} = \\cos(x) \\ln(\\sec(x)) + \\sin(x) \\tan(x) = \\cos(x) \\ln(\\sec(x)) + \\frac{1 - \\cos^{2}(x)}{\\cos(x)}$\n\n**Step 4:** Isolate the derivative\nDivide the fraction into separate terms and multiply by the original function to solve for the derivative.\n\n$\\displaystyle \\frac{dy}{dx} = (\\sec(x))^{\\sin(x)} (\\cos(x) \\ln(\\sec(x)) + \\sec(x) - \\cos(x))$\n\n**Step 5:** Apply the fundamental theorem of calculus\nRecognize the integrand as the derivative of the composite function and evaluate it at the given limits.\n\n$\\displaystyle \\int_{0}^{\\frac{\\pi}{3}} \\frac{d}{dx} \\left[ (\\sec(x))^{\\sin(x)} \\right] dx = \\left[ (\\sec(x))^{\\sin(x)} \\right]_{0}^{\\frac{\\pi}{3}} = (\\sec(\\pi/3))^{\\sin(\\pi/3)} - (\\sec(0))^{\\sin(0)}$\n\n**Step 6:** Evaluate the final result\nSubstitute the trigonometric values to find the exact difference and its decimal approximation.\n\n$\\displaystyle 2^{\\frac{\\sqrt{3}}{2}} - 1 \\approx 0.82$",
+        "acceptedKeySequences": [
+          [
+            "0",
+            ".",
+            "8",
+            "2"
+          ],
+          [
+            ".",
+            "8",
+            "2"
+          ]
+        ]
+      }
+    }
+  },
+  "241:HARD": {
+    "day": 241,
+    "difficulty": "HARD",
+    "latex": "\\text{Evaluate the definite integral}\n\n\\\\\n\\int_{0}^{1} \\sqrt{-1 + \\sqrt{\\frac{9}{x} - 8}} \\, dx\n\n\\\\\n\\text{and express the result in exact form.}\n\n{\\small \\text{This problem was generously submitted}}\\\\\n{\\small \\text{by Max Wong.}}\\\\[3pt]",
+    "raw": {
+      "day": 241,
+      "difficulty": "HARD",
+      "puzzle_data": {
+        "day": 241,
+        "slug": "integral-sqrt-sqrt-9x-8-minus-1",
+        "hints": [
+          "Generalize the integral by replacing the constant with a variable and apply a sequence of radical-clearing substitutions.",
+          "Use the Ostrogradsky method to decompose the rational integrand and then apply the Cauchy-Schlomilch transformation to evaluate the remaining improper integral."
+        ],
+        "latex": "\\text{Evaluate the definite integral}\n\n\\\\\n\\int_{0}^{1} \\sqrt{-1 + \\sqrt{\\frac{9}{x} - 8}} \\, dx\n\n\\\\\n\\text{and express the result in exact form.}\n\n{\\small \\text{This problem was generously submitted}}\\\\\n{\\small \\text{by Max Wong.}}\\\\[3pt]",
+        "title": "Integral of a Nested Radical Expression",
+        "difficulty": "HARD",
+        "answerPretty": "1.67",
+        "solutionMarkdown": "**Step 1:** Generalize the integral\nConsider a more general form of the integral by replacing the constant with a parameter.\n\n$\\displaystyle I_n = \\int_{0}^{1} \\sqrt{-1 + \\sqrt{\\frac{n+1}{x} - n}} \\, dx$\n\n**Step 2:** Apply the first substitution\nChoose a substitution to simplify the inner radical expression and solve for the variable and its differential.\n\n$\\displaystyle u = \\sqrt{\\frac{n+1}{x} - n} \\implies x = \\frac{n+1}{u^2 + n}, \\quad dx = -\\frac{2(n+1)u}{(u^2 + n)^2} \\, du$\n\n**Step 3:** Transform the limits and rewrite the integral\nDetermine the new bounds as the original variable goes from zero to one and substitute all expressions into the integral.\n\n$\\displaystyle I_n = \\int_{\\infty}^{1} \\sqrt{u - 1} \\left( -\\frac{2(n+1)u}{(u^2 + n)^2} \\right) \\, du = 2(n+1) \\int_{1}^{\\infty} \\frac{u \\sqrt{u - 1}}{(u^2 + n)^2} \\, du$\n\n**Step 4:** Apply a second substitution\nUse another substitution to eliminate the remaining square root in the numerator.\n\n$\\displaystyle t = \\sqrt{u - 1} \\implies u = t^2 + 1, \\quad du = 2t \\, dt$\n\n**Step 5:** Transform the integral to the new variable\nSubstitute the new variable and update the limits of integration.\n\n$\\displaystyle I_n = 2(n+1) \\int_{0}^{\\infty} \\frac{(t^2 + 1)t \\cdot 2t}{((t^2 + 1)^2 + n)^2} \\, dt = 4(n+1) \\int_{0}^{\\infty} \\frac{t^4 + t^2}{(t^4 + 2t^2 + 1 + n)^2} \\, dt$\n\n**Step 6:** Decompose the integrand\nUse the method for integrating rational functions to decompose the integrand into an algebraic part and a simpler rational part.\n\n$\\displaystyle \\frac{t^4 + t^2}{(t^4 + 2t^2 + 1 + n)^2} = \\frac{d}{dt} \\left( \\frac{-t/4}{t^4 + 2t^2 + 1 + n} \\right) + \\frac{1/4}{t^4 + 2t^2 + 1 + n}$\n\n**Step 7:** Evaluate the boundary term\nEvaluate the algebraic part of the decomposition at the limits of integration, which results in zero.\n\n$\\displaystyle \\left[ -\\frac{(n+1)t}{t^4 + 2t^2 + 1 + n} \\right]_{0}^{\\infty} = 0$\n\n**Step 8:** Simplify the remaining integral\nThe problem reduces to evaluating a simpler rational integral over the infinite interval.\n\n$\\displaystyle I_n = (n+1) \\int_{0}^{\\infty} \\frac{1}{t^4 + 2t^2 + 1 + n} \\, dt$\n\n**Step 9:** Apply the Cauchy Schlomilch transformation\nPrepare the integral for a specific substitution by dividing the numerator and denominator by the square of the variable.\n\n$\\displaystyle I_n = (n+1) \\int_{0}^{\\infty} \\frac{\\frac{1}{t^2}}{t^2 + 2 + \\frac{1+n}{t^2}} \\, dt = \\int_{0}^{\\infty} \\frac{1}{t^2 + 2 + 2\\sqrt{n+1}} \\, dt$\n\n**Step 10:** Integrate the standard form\nEvaluate the resulting integral using the inverse tangent formula.\n\n$\\displaystyle I_n = \\left[ \\frac{1}{\\sqrt{2 + 2\\sqrt{n+1}}} \\tan^{-1} \\left( \\frac{t}{\\sqrt{2 + 2\\sqrt{n+1}}} \\right) \\right]_{0}^{\\infty} = \\frac{\\pi}{2\\sqrt{2 + 2\\sqrt{n+1}}}$\n\n**Step 11:** Substitute the specific parameter value\nSubstitute the value from the original problem into the general formula and simplify.\n\n$\\displaystyle n = 8 \\implies I_8 = \\frac{\\pi}{2\\sqrt{2 + 2\\sqrt{9}}} = \\frac{\\pi}{4\\sqrt{2}} = \\frac{\\pi\\sqrt{2}}{8} \\approx 0.56$",
+        "acceptedKeySequences": [
+          [
+            "1",
+            ".",
+            "6",
+            "7"
+          ]
+        ]
+      }
+    }
   }
 }
